@@ -13,6 +13,7 @@ func main() {
 	mux.HandleFunc("/api/students", studentsHandler)
 	mux.HandleFunc("/api/teachers", teachersHandler)
 	mux.HandleFunc("/api/attendance", attendanceHandler)
+	mux.HandleFunc("/api/exams", examsHandler)
 
 
 	mux.HandleFunc("GET /api/health", func(w http.ResponseWriter, r *http.Request) {
