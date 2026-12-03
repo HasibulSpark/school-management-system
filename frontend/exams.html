@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exam Management | BGPSC</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <p>Border Guard Public School and College</p>
+    <h1>Exam Management</h1>
+    <p>Sylhet, Bangladesh</p>
+    <p><a href="/" class="dashboard-link">Back to Dashboard</a></p>
+  </header>
+
+  <main class="student-page exam-page">
+    <section>
+      <h2>Create Exam Schedule</h2>
+
+      <form id="exam-form">
+        <div class="form-grid">
+          <label>
+            Exam Name
+            <input type="text" id="exam-name" placeholder="Example: Half Yearly Examination" required>
+          </label>
+
+          <label>
+            Class
+            <input type="text" id="class" placeholder="Example: 8" required>
+          </label>
+
+          <label>
+            Section
+            <input type="text" id="section" placeholder="Example: A">
+          </label>
+
+          <label>
+            Subject
+            <input type="text" id="subject" placeholder="Example: Mathematics" required>
+          </label>
+
+          <label>
+            Exam Date
+            <input type="date" id="exam-date" required>
+          </label>
+
+          <label>
+            Start Time
+            <input type="time" id="start-time">
+          </label>
+
+          <label>
+            Full Marks
+            <input type="number" id="full-marks" min="1" required>
+          </label>
+        </div>
+
+        <button type="submit">Add Exam Schedule</button>
+        <p id="form-message" role="status"></p>
+      </form>
+    </section>
+
+    <section>
+      <h2>Exam Schedule</h2>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Exam Name</th>
+              <th>Class</th>
+              <th>Section</th>
+              <th>Subject</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Full Marks</th>
+            </tr>
+          </thead>
+          <tbody id="exams-table-body">
+            <tr>
+              <td colspan="8">Loading exam schedule...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="exams.js"></script>
+</body>
+</html>
