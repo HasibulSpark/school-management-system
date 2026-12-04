@@ -719,3 +719,29 @@ th {
   color: #a16207;
   background: #fef3c7;
 }
+
+.payment-status {
+  display: inline-block;
+  min-width: 70px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  text-transform: capitalize;
+}
+
+.payment-status.paid {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.payment-status.partial {
+  color: #a16207;
+  background: #fef3c7;
+}
+
+.payment-status.unpaid {
+  color: #b91c1c;
+  background: #fee2e2;
+}
