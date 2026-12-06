@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"log"
 	"net/http"
+	"time"
 )
 
 func main() {
@@ -15,6 +16,7 @@ func main() {
 	mux.HandleFunc("/api/attendance", attendanceHandler)
 	mux.HandleFunc("/api/exams", examsHandler)
 	mux.HandleFunc("/api/fees", feesHandler)
+	mux.HandleFunc("GET /api/fees/summary", feesSummaryHandler)
 
 
 	mux.HandleFunc("GET /api/health", func(w http.ResponseWriter, r *http.Request) {
@@ -33,36 +35,68 @@ func main() {
 func dashboardSummaryHandler(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 
+	studentsMu.Lock()
+	totalStudents := len(students)
+	studentsMu.Unlock()
+
+	teachersMu.Lock()
+	totalTeachers := len(teachers)
+	teachersMu.Unlock()
+
+	today := time.Now().Format("2006-01-02")
+	present := 0
+	absent := 0
+	late := 0
+
+	attendanceMu.Lock()
+	for _, record := range attendanceRecords {
+		if record.Date != today {
+			continue
+		}
+
+		switch record.Status {
+		case "present":
+			present++
+		case "absent":
+			absent++
+		case "late":
+			late++
+		}
+	}
+	attendanceMu.Unlock()
+
+	unpaidStudents := 0
+	unpaidAmount := 0.0
+
+	feesMu.Lock()
+	for _, payment := range feePayments {
+		if payment.DueAmount > 0 {
+			unpaidStudents++
+			unpaidAmount += payment.DueAmount
+		}
+	}
+	feesMu.Unlock()
+
 	response := map[string]any{
 		"totals": map[string]int{
-			"students": 850,
-			"teachers": 42,
-			"staff":    18,
-			"classes":  12,
-			"sections": 24,
+			"students": totalStudents,
+			"teachers": totalTeachers,
+			"classes":  11,
 		},
 		"attendance": map[string]int{
-			"present": 812,
-			"absent":  26,
-			"late":    12,
+			"present": present,
+			"absent":  absent,
+			"late":    late,
 		},
 		"unpaidFees": map[string]any{
-			"students": 35,
-			"amount":   87500,
+			"students": unpaidStudents,
+			"amount":   unpaidAmount,
 			"currency": "BDT",
 		},
 		"recentActivities": []map[string]string{
 			{
-				"time":        "09:15 AM",
-				"description": "New student admission completed",
-			},
-			{
-				"time":        "10:30 AM",
-				"description": "Class 8 attendance recorded",
-			},
-			{
-				"time":        "11:45 AM",
-				"description": "Monthly tuition fee payment received",
+				"time":        "Live",
+				"description": "Dashboard summary updated from current school records",
 			},
 		},
 	}

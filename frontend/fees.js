@@ -30,6 +30,27 @@ function createPaymentStatus(status) {
   return cell;
 }
 
+async function loadFeesSummary() {
+  try {
+    const response = await fetch("/api/fees/summary");
+
+    if (!response.ok) {
+      throw new Error(`Request failed with status ${response.status}`);
+    }
+
+    const summary = await response.json();
+
+    document.getElementById("summary-collected").textContent =
+      formatCurrency(summary.totalCollected);
+    document.getElementById("summary-due").textContent =
+      formatCurrency(summary.totalDue);
+    document.getElementById("summary-due-students").textContent =
+      summary.dueStudents;
+  } catch (error) {
+    console.error("Could not load fee summary:", error);
+  }
+}
+
 async function loadFees() {
   try {
     const response = await fetch("/api/fees");
@@ -101,12 +122,15 @@ feeForm.addEventListener("submit", async (event) => {
 
     showFeeMessage("Payment recorded successfully.");
     await loadFees();
+    await loadFeesSummary();
   } catch (error) {
     console.error("Could not record payment:", error);
     showFeeMessage(error.message || "Could not record payment.", true);
   }
 });
 
-document.getElementById("payment-date").value = new Date().toISOString().slice(0, 10);
+document.getElementById("payment-date").value =
+  new Date().toISOString().slice(0, 10);
 
 loadFees();
+loadFeesSummary();

@@ -10,9 +10,8 @@ async function loadDashboardSummary() {
 
     document.getElementById("total-students").textContent = summary.totals.students;
     document.getElementById("total-teachers").textContent = summary.totals.teachers;
-    document.getElementById("total-staff").textContent = summary.totals.staff;
-    document.getElementById("total-classes").textContent = summary.totals.classes;
-    document.getElementById("total-sections").textContent = summary.totals.sections;
+    
+    document.getElementById("total-classes").textContent = 11;
 
     document.getElementById("attendance-present").textContent = summary.attendance.present;
     document.getElementById("attendance-absent").textContent = summary.attendance.absent;

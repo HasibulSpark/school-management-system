@@ -239,7 +239,7 @@ a {
 
 .summary-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -744,4 +744,58 @@ th {
 .payment-status.unpaid {
   color: #b91c1c;
   background: #fee2e2;
+}
+
+.stat-icon svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.fees-summary-panel {
+  background: linear-gradient(135deg, #f0fdf4, #ffffff);
+}
+
+.fees-summary-heading {
+  margin-bottom: 18px;
+}
+
+.fees-summary-heading h2 {
+  margin: 0;
+}
+
+.fee-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.fee-summary-card {
+  padding: 18px;
+  border: 1px solid #d9ebe0;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.fee-summary-card span {
+  display: block;
+  margin-bottom: 10px;
+  color: #607487;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.fee-summary-card strong {
+  color: #0f5132;
+  font-size: 24px;
+}
+
+@media (max-width: 700px) {
+  .fee-summary-grid {
+    grid-template-columns: 1fr;
+  }
 }

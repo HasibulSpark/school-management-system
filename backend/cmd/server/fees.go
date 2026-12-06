@@ -126,3 +126,41 @@ func feesHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
 	}
 }
+
+func feesSummaryHandler(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+
+	totalCollected := 0.0
+	totalDue := 0.0
+	totalDiscount := 0.0
+	totalFine := 0.0
+	dueStudents := 0
+
+	feesMu.Lock()
+	totalPayments := len(feePayments)
+
+	for _, payment := range feePayments {
+		totalCollected += payment.PaidAmount
+		totalDue += payment.DueAmount
+		totalDiscount += payment.Discount
+		totalFine += payment.Fine
+
+		if payment.DueAmount > 0 {
+			dueStudents++
+		}
+	}
+	feesMu.Unlock()
+
+	summary := map[string]any{
+		"totalPayments": totalPayments,
+		"totalCollected": totalCollected,
+		"totalDue":       totalDue,
+		"totalDiscount":  totalDiscount,
+		"totalFine":      totalFine,
+		"dueStudents":    dueStudents,
+	}
+
+	if err := json.NewEncoder(w).Encode(summary); err != nil {
+		http.Error(w, "Could not encode fee summary", http.StatusInternalServerError)
+	}
+}
