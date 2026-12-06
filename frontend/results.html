@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marks and Grade Entry | BGPSC</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <p>Border Guard Public School and College</p>
+    <h1>Marks and Grade Entry</h1>
+    <p>Sylhet, Bangladesh</p>
+    <p><a href="exams.html" class="dashboard-link">Back to Exam Schedule</a></p>
+  </header>
+
+  <main class="student-page results-page">
+    <section>
+      <h2>Enter Student Marks</h2>
+
+      <form id="result-form">
+        <div class="form-grid">
+          <label>
+            Class
+            <select id="class-select" required>
+              <option value="">Loading classes...</option>
+            </select>
+          </label>
+
+          <label>
+            Student
+            <select id="student-select" required disabled>
+              <option value="">Select a class first</option>
+            </select>
+          </label>
+
+          <label>
+            Exam Schedule
+            <select id="exam-select" required>
+              <option value="">Loading exams...</option>
+            </select>
+          </label>
+
+          <label>
+            Student ID
+            <input type="text" id="student-id" readonly>
+          </label>
+
+          <label>
+            Roll Number
+            <input type="text" id="roll" readonly>
+          </label>
+
+          <label>
+            Section
+            <input type="text" id="section" readonly>
+          </label>
+
+          <label>
+            Subject
+            <input type="text" id="subject" readonly>
+          </label>
+
+          <label>
+            Full Marks
+            <input type="number" id="full-marks" readonly>
+          </label>
+
+          <label>
+            Obtained Marks
+            <input type="number" id="obtained-marks" min="0" required>
+          </label>
+        </div>
+
+        <button type="submit">Save Marks and Calculate Grade</button>
+        <p id="form-message" role="status"></p>
+      </form>
+    </section>
+
+    <section>
+      <h2>Result Records</h2>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Exam</th>
+              <th>Student</th>
+              <th>Class</th>
+              <th>Subject</th>
+              <th>Marks</th>
+              <th>Grade</th>
+              <th>GPA</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="results-table-body">
+            <tr>
+              <td colspan="9">Loading result records...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="results.js"></script>
+</body>
+</html>

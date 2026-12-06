@@ -17,6 +17,8 @@ func main() {
 	mux.HandleFunc("/api/exams", examsHandler)
 	mux.HandleFunc("/api/fees", feesHandler)
 	mux.HandleFunc("GET /api/fees/summary", feesSummaryHandler)
+	mux.HandleFunc("/api/results", resultsHandler)
+	mux.HandleFunc("/api/results/", resultByIDHandler)
 
 
 	mux.HandleFunc("GET /api/health", func(w http.ResponseWriter, r *http.Request) {
