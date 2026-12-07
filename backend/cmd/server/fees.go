@@ -2,6 +2,7 @@ package main
 
 import (
 	"encoding/json"
+	"math"
 	"net/http"
 	"strings"
 	"sync"
@@ -23,38 +24,9 @@ type FeePayment struct {
 }
 
 var (
-	feePayments = []FeePayment{
-		{
-			ID:            1,
-			StudentName:   "Arafat Rahman",
-			StudentID:     "S-001",
-			FeeType:       "Monthly Tuition Fee",
-			Month:         "December 2026",
-			TotalAmount:   2500,
-			Discount:      0,
-			Fine:          0,
-			PaidAmount:    2500,
-			PaymentDate:   "2026-12-01",
-			PaymentStatus: "paid",
-			DueAmount:     0,
-		},
-		{
-			ID:            2,
-			StudentName:   "Nusrat Jahan",
-			StudentID:     "S-002",
-			FeeType:       "Monthly Tuition Fee",
-			Month:         "December 2026",
-			TotalAmount:   2500,
-			Discount:      200,
-			Fine:          0,
-			PaidAmount:    1000,
-			PaymentDate:   "2026-12-01",
-			PaymentStatus: "partial",
-			DueAmount:     1300,
-		},
-	}
-	nextFeeID = 3
-	feesMu    sync.Mutex
+	feePayments = []FeePayment{}
+	nextFeeID   = 1
+	feesMu      sync.Mutex
 )
 
 func feesHandler(w http.ResponseWriter, r *http.Request) {
@@ -93,20 +65,9 @@ func feesHandler(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 
-		payment.DueAmount = payment.TotalAmount - payment.Discount + payment.Fine - payment.PaidAmount
-
-		if payment.DueAmount < 0 {
-			http.Error(w, "Paid amount cannot exceed the final payable amount", http.StatusBadRequest)
+		if errMsg := computeFeeStatus(&payment); errMsg != "" {
+			http.Error(w, errMsg, http.StatusBadRequest)
 			return
-		}
-
-		switch {
-		case payment.DueAmount == 0:
-			payment.PaymentStatus = "paid"
-		case payment.PaidAmount == 0:
-			payment.PaymentStatus = "unpaid"
-		default:
-			payment.PaymentStatus = "partial"
 		}
 
 		feesMu.Lock()
@@ -121,10 +82,113 @@ func feesHandler(w http.ResponseWriter, r *http.Request) {
 			http.Error(w, "Could not encode fee payment", http.StatusInternalServerError)
 		}
 
+	case http.MethodDelete:
+		targetID, ok := parseQueryID(r)
+		if !ok {
+			http.Error(w, "Valid payment ID is required", http.StatusBadRequest)
+			return
+		}
+
+		feesMu.Lock()
+		defer feesMu.Unlock()
+
+		for i, existing := range feePayments {
+			if existing.ID == targetID {
+				feePayments = append(feePayments[:i], feePayments[i+1:]...)
+				w.WriteHeader(http.StatusNoContent)
+				return
+			}
+		}
+		http.Error(w, "Payment record not found", http.StatusNotFound)
+
 	default:
-		w.Header().Set("Allow", "GET, POST")
+		w.Header().Set("Allow", "GET, POST, DELETE")
 		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
 	}
+}
+
+func roundMoney(v float64) float64 {
+	return math.Round(v*100) / 100
+}
+
+// computeFeeStatus recalculates the due amount and status of a payment record.
+func computeFeeStatus(payment *FeePayment) string {
+	payment.TotalAmount = roundMoney(payment.TotalAmount)
+	payment.Discount = roundMoney(payment.Discount)
+	payment.Fine = roundMoney(payment.Fine)
+	payment.PaidAmount = roundMoney(payment.PaidAmount)
+
+	if payment.Discount > payment.TotalAmount {
+		return "Discount cannot be more than the total amount"
+	}
+
+	payment.DueAmount = roundMoney(payment.TotalAmount - payment.Discount + payment.Fine - payment.PaidAmount)
+	if payment.DueAmount < 0 {
+		return "Paid amount cannot exceed the final payable amount"
+	}
+
+	switch {
+	case payment.DueAmount == 0:
+		payment.PaymentStatus = "paid"
+	case payment.PaidAmount == 0:
+		payment.PaymentStatus = "unpaid"
+	default:
+		payment.PaymentStatus = "partial"
+	}
+	return ""
+}
+
+// feePayDueHandler adds a new installment to an existing fee record,
+// so a due is cleared on the same record instead of creating a duplicate.
+func feePayDueHandler(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+
+	targetID, ok := parseQueryID(r)
+	if !ok {
+		http.Error(w, "Valid payment ID is required", http.StatusBadRequest)
+		return
+	}
+
+	var req struct {
+		Amount      float64 `json:"amount"`
+		PaymentDate string  `json:"paymentDate"`
+	}
+	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		http.Error(w, "Invalid payment data", http.StatusBadRequest)
+		return
+	}
+	if req.Amount <= 0 {
+		http.Error(w, "Amount must be greater than zero", http.StatusBadRequest)
+		return
+	}
+
+	feesMu.Lock()
+	defer feesMu.Unlock()
+
+	for i, existing := range feePayments {
+		if existing.ID != targetID {
+			continue
+		}
+		if roundMoney(req.Amount) > existing.DueAmount {
+			http.Error(w, "Amount cannot be more than the remaining due", http.StatusBadRequest)
+			return
+		}
+		updated := existing
+		updated.PaidAmount += req.Amount
+		if date := strings.TrimSpace(req.PaymentDate); date != "" {
+			updated.PaymentDate = date
+		}
+		if errMsg := computeFeeStatus(&updated); errMsg != "" {
+			http.Error(w, errMsg, http.StatusBadRequest)
+			return
+		}
+		feePayments[i] = updated
+		if err := json.NewEncoder(w).Encode(updated); err != nil {
+			http.Error(w, "Could not encode fee payment", http.StatusInternalServerError)
+		}
+		return
+	}
+	http.Error(w, "Payment record not found", http.StatusNotFound)
 }
 
 func feesSummaryHandler(w http.ResponseWriter, r *http.Request) {
@@ -136,6 +200,7 @@ func feesSummaryHandler(w http.ResponseWriter, r *http.Request) {
 	totalFine := 0.0
 	dueStudents := 0
 
+	dueStudentIDs := map[string]bool{}
 	feesMu.Lock()
 	totalPayments := len(feePayments)
 
@@ -146,13 +211,14 @@ func feesSummaryHandler(w http.ResponseWriter, r *http.Request) {
 		totalFine += payment.Fine
 
 		if payment.DueAmount > 0 {
-			dueStudents++
+			dueStudentIDs[strings.ToLower(payment.StudentID)] = true
 		}
 	}
 	feesMu.Unlock()
+	dueStudents = len(dueStudentIDs)
 
 	summary := map[string]any{
-		"totalPayments": totalPayments,
+		"totalPayments":  totalPayments,
 		"totalCollected": totalCollected,
 		"totalDue":       totalDue,
 		"totalDiscount":  totalDiscount,
