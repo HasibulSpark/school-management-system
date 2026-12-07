@@ -22,31 +22,8 @@ type Teacher struct {
 }
 
 var (
-	teachers = []Teacher{
-		{
-			ID:            1,
-			Name:          "Farzana Akter",
-			EmployeeID:    "T-001",
-			Phone:         "01711111111",
-			Email:         "farzana.akter@bgpsc.edu.bd",
-			Subject:       "Mathematics",
-			AssignedClass: "Class 8 - Section A",
-			JoiningDate:   "2022-01-10",
-			MonthlySalary: 35000,
-		},
-		{
-			ID:            2,
-			Name:          "Mahmudul Hasan",
-			EmployeeID:    "T-002",
-			Phone:         "01712222222",
-			Email:         "mahmudul.hasan@bgpsc.edu.bd",
-			Subject:       "English",
-			AssignedClass: "Class 7 - Section B",
-			JoiningDate:   "2023-03-15",
-			MonthlySalary: 32000,
-		},
-	}
-	nextTeacherID = 3
+	teachers      = []Teacher{}
+	nextTeacherID = 1
 	teachersMu    sync.Mutex
 )
 

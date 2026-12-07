@@ -25,38 +25,9 @@ type ResultRecord struct {
 }
 
 var (
-	resultRecords = []ResultRecord{
-		{
-			ID:            1,
-			ExamName:      "Half Yearly Examination",
-			StudentName:   "Arafat Rahman",
-			StudentID:     "S-001",
-			Roll:          "01",
-			Class:         "8",
-			Section:       "A",
-			Subject:       "Mathematics",
-			FullMarks:     100,
-			ObtainedMarks: 85,
-			Grade:         "A+",
-			GPA:           5.00,
-		},
-		{
-			ID:            2,
-			ExamName:      "Half Yearly Examination",
-			StudentName:   "Nusrat Jahan",
-			StudentID:     "S-002",
-			Roll:          "12",
-			Class:         "7",
-			Section:       "B",
-			Subject:       "Mathematics",
-			FullMarks:     100,
-			ObtainedMarks: 74,
-			Grade:         "A",
-			GPA:           4.00,
-		},
-	}
-	nextResultID = 3
-	resultsMu    sync.Mutex
+	resultRecords = []ResultRecord{}
+	nextResultID  = 1
+	resultsMu     sync.Mutex
 )
 
 func calculateResultGrade(marks, fullMarks float64) (string, float64) {
@@ -89,8 +60,8 @@ func sanitizeAndValidateResult(res *ResultRecord) string {
 	res.StudentName = strings.TrimSpace(res.StudentName)
 	res.StudentID = strings.TrimSpace(res.StudentID)
 	res.Roll = strings.TrimSpace(res.Roll)
-	res.Class = strings.TrimSpace(res.Class)
-	res.Section = strings.TrimSpace(res.Section)
+	res.Class = normalizeClass(res.Class)
+	res.Section = strings.ToUpper(strings.TrimSpace(res.Section))
 	res.Subject = strings.TrimSpace(res.Subject)
 
 	if res.ExamName == "" || res.StudentName == "" ||

@@ -22,36 +22,15 @@ type ExamSchedule struct {
 }
 
 var (
-	examSchedules = []ExamSchedule{
-		{
-			ID:        1,
-			ExamName:  "Half Yearly Examination",
-			Class:     "8",
-			Section:   "A",
-			Subject:   "Mathematics",
-			ExamDate:  "2026-12-10",
-			StartTime: "10:00",
-			FullMarks: 100,
-		},
-		{
-			ID:        2,
-			ExamName:  "Half Yearly Examination",
-			Class:     "8",
-			Section:   "A",
-			Subject:   "English",
-			ExamDate:  "2026-12-12",
-			StartTime: "10:00",
-			FullMarks: 100,
-		},
-	}
-	nextExamID = 3
-	examsMu    sync.Mutex
+	examSchedules = []ExamSchedule{}
+	nextExamID    = 1
+	examsMu       sync.Mutex
 )
 
 func sanitizeAndValidateExam(e *ExamSchedule) string {
 	e.ExamName = strings.TrimSpace(e.ExamName)
-	e.Class = strings.TrimSpace(e.Class)
-	e.Section = strings.TrimSpace(e.Section)
+	e.Class = normalizeClass(e.Class)
+	e.Section = strings.ToUpper(strings.TrimSpace(e.Section))
 	e.Subject = strings.TrimSpace(e.Subject)
 	e.ExamDate = strings.TrimSpace(e.ExamDate)
 	e.StartTime = strings.TrimSpace(e.StartTime)
