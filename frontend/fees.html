@@ -5,130 +5,284 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Fees Management | BGPSC</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .form-actions button {
+      margin-top: 0;
+    }
+
+    .quick-action-chip {
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .quick-action-chip.active {
+      border-color: #0f5132;
+      color: #ffffff;
+      background: #0f5132;
+    }
+
+    .due-card .stat-icon {
+      color: #b91c1c;
+      background: #fee2e2;
+    }
+
+    .due-students-card .stat-icon {
+      color: #a16207;
+      background: #fef3c7;
+    }
+  </style>
 </head>
 <body>
-  <header>
-    <p>Border Guard Public School and College</p>
-    <h1>Fees Management</h1>
-    <p>Sylhet, Bangladesh</p>
-    <p><a href="/" class="dashboard-link">Back to Dashboard</a></p>
-  </header>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="/">
+        <span class="brand-mark">B</span>
+        <span>
+          <strong>BGPSC</strong>
+          <small>School Management</small>
+        </span>
+      </a>
 
-  <main class="student-page fees-page">
-    <section class="fees-summary-panel">
-      <div class="fees-summary-heading">
-        <div>
-          <p class="section-kicker">COLLECTION OVERVIEW</p>
-          <h2>Fee Collection Summary</h2>
-        </div>
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <a class="nav-item" href="/">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V20h14V9.5"></path></svg>
+          Dashboard
+        </a>
+        <a class="nav-item" href="students.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          Students
+        </a>
+        <a class="nav-item" href="teachers.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><circle cx="9" cy="10" r="2"></circle><path d="M14 9h4"></path><path d="M14 13h4"></path></svg>
+          Teachers
+        </a>
+        <a class="nav-item" href="attendance.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+          Attendance
+        </a>
+        <a class="nav-item" href="exams.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>
+          Examinations
+        </a>
+        <a class="nav-item" href="results.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M9 15l2 2 4-4"></path></svg>
+          Results
+        </a>
+        <a class="nav-item active" href="fees.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M2 10h20"></path></svg>
+          Fees
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p>Border Guard Public School and College</p>
+        <small>Sylhet, Bangladesh</small>
       </div>
+    </aside>
 
-      <div class="fee-summary-grid">
-        <article class="fee-summary-card">
-          <span>Total Collected</span>
-          <strong id="summary-collected">Loading...</strong>
-        </article>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
 
-        <article class="fee-summary-card">
-          <span>Total Due</span>
-          <strong id="summary-due">Loading...</strong>
-        </article>
-
-        <article class="fee-summary-card">
-          <span>Due Students</span>
-          <strong id="summary-due-students">Loading...</strong>
-        </article>
-      </div>
-    </section>
-
-    <section>
-      <h2>Record Fee Payment</h2>
-
-      <form id="fee-form">
-        <div class="form-grid">
-          <label>
-            Student Name
-            <input type="text" id="student-name" required>
-          </label>
-
-          <label>
-            Student ID
-            <input type="text" id="student-id" placeholder="Example: S-003" required>
-          </label>
-
-          <label>
-            Fee Type
-            <select id="fee-type" required>
-              <option value="Monthly Tuition Fee">Monthly Tuition Fee</option>
-              <option value="Admission Fee">Admission Fee</option>
-              <option value="Exam Fee">Exam Fee</option>
-              <option value="Transport Fee">Transport Fee</option>
-            </select>
-          </label>
-
-          <label>
-            Month
-            <input type="text" id="month" placeholder="Example: December 2026" required>
-          </label>
-
-          <label>
-            Total Amount (BDT)
-            <input type="number" id="total-amount" min="1" step="0.01" required>
-          </label>
-
-          <label>
-            Discount (BDT)
-            <input type="number" id="discount" min="0" step="0.01" value="0">
-          </label>
-
-          <label>
-            Fine (BDT)
-            <input type="number" id="fine" min="0" step="0.01" value="0">
-          </label>
-
-          <label>
-            Paid Amount (BDT)
-            <input type="number" id="paid-amount" min="0" step="0.01" required>
-          </label>
-
-          <label>
-            Payment Date
-            <input type="date" id="payment-date">
-          </label>
+    <div class="page-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">☰</button>
+          <div>
+            <p class="eyebrow">Accounts &amp; Billing</p>
+            <h1>Fees Management</h1>
+            <p class="header-subtitle">Collect student fees, track outstanding dues, and print payment receipts.</p>
+          </div>
         </div>
 
-        <button type="submit">Record Payment</button>
-        <p id="form-message" role="status"></p>
-      </form>
-    </section>
+        <div class="topbar-actions">
+          <button type="button" class="btn-secondary" id="print-fees-btn">Print Ledger</button>
+          <button type="button" class="btn-primary" id="toggle-form-btn">Hide Form</button>
+        </div>
+      </header>
 
-    <section>
-      <h2>Payment History</h2>
+      <main class="module-main">
+        <section class="summary-grid" aria-label="Fee collection summary">
+          <article class="stat-card students-card">
+            <span class="stat-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                <path d="M2 10h20"></path>
+              </svg>
+            </span>
+            <div>
+              <h3>Total Collected</h3>
+              <p id="summary-collected">BDT 0</p>
+            </div>
+          </article>
 
-      <div class="table-container">
-        <table>
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Student</th>
-              <th>Student ID</th>
-              <th>Fee Type</th>
-              <th>Month</th>
-              <th>Total</th>
-              <th>Paid</th>
-              <th>Due</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody id="fees-table-body">
-            <tr>
-              <td colspan="9">Loading payment history...</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-  </main>
+          <article class="stat-card due-card">
+            <span class="stat-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+            </span>
+            <div>
+              <h3>Total Due</h3>
+              <p id="summary-due">BDT 0</p>
+            </div>
+          </article>
+
+          <article class="stat-card due-students-card">
+            <span class="stat-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+              </svg>
+            </span>
+            <div>
+              <h3>Due Students</h3>
+              <p id="summary-due-students">0</p>
+            </div>
+          </article>
+        </section>
+
+        <div class="quick-actions" role="group" aria-label="Quick payment filters">
+          <button type="button" class="quick-action-chip active" data-payment-filter="all">All Payments</button>
+          <button type="button" class="quick-action-chip" data-payment-filter="paid">Paid</button>
+          <button type="button" class="quick-action-chip" data-payment-filter="partial">Partial</button>
+          <button type="button" class="quick-action-chip" data-payment-filter="unpaid">Unpaid</button>
+        </div>
+
+        <section class="module-card form-section" id="form-card">
+          <div class="card-header-row">
+            <h2>Record Fee Payment</h2>
+          </div>
+
+          <form id="fee-form">
+            <div class="form-grid">
+              <label>
+                Quick Pick Registered Student (Optional)
+                <select id="student-autofill">
+                  <option value="">Type manually or select a student...</option>
+                </select>
+              </label>
+
+              <label>
+                Payment Date
+                <input type="date" id="payment-date">
+              </label>
+
+              <label>
+                Student Name *
+                <input type="text" id="student-name" placeholder="Example: Arafat Rahman" required>
+              </label>
+
+              <label>
+                Student ID *
+                <input type="text" id="student-id" placeholder="Example: S-003" required>
+              </label>
+
+              <label>
+                Fee Type *
+                <select id="fee-type" required>
+                  <option value="Monthly Tuition Fee">Monthly Tuition Fee</option>
+                  <option value="Admission Fee">Admission Fee</option>
+                  <option value="Exam Fee">Exam Fee</option>
+                  <option value="Transport Fee">Transport Fee</option>
+                </select>
+              </label>
+
+              <label>
+                Month *
+                <input type="text" id="month" placeholder="Example: December 2026" required>
+              </label>
+
+              <label>
+                Total Amount (BDT) *
+                <input type="number" id="total-amount" min="1" step="0.01" placeholder="Example: 2500" required>
+              </label>
+
+              <label>
+                Discount (BDT)
+                <input type="number" id="discount" min="0" step="0.01" value="0">
+              </label>
+
+              <label>
+                Fine (BDT)
+                <input type="number" id="fine" min="0" step="0.01" value="0">
+              </label>
+
+              <label>
+                Paid Amount (BDT) *
+                <input type="number" id="paid-amount" min="0" step="0.01" placeholder="Example: 2500" required>
+              </label>
+            </div>
+
+            <div class="grade-preview" id="fee-preview" aria-live="polite" hidden>
+              <span>Net Payable: <strong id="preview-payable">BDT 0</strong></span>
+              <span>Remaining Due: <strong id="preview-due">BDT 0</strong></span>
+              <span>Status: <strong id="preview-status">-</strong></span>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="submit-btn">Record Payment</button>
+              <button type="button" id="clear-form-btn" class="btn-secondary">Clear</button>
+            </div>
+            <p id="form-message" role="status"></p>
+          </form>
+        </section>
+
+        <section class="module-card">
+          <div class="card-header-row">
+            <div class="title-with-badge">
+              <h2>Payment History</h2>
+              <span class="count-badge" id="fees-count-badge">0 payments</span>
+            </div>
+
+            <div class="table-toolbar">
+              <input type="search" class="search-input" id="search-input" placeholder="Search student, ID, month...">
+              <select class="filter-select" id="fee-type-filter" aria-label="Filter by fee type">
+                <option value="">All Fee Types</option>
+                <option value="Monthly Tuition Fee">Monthly Tuition Fee</option>
+                <option value="Admission Fee">Admission Fee</option>
+                <option value="Exam Fee">Exam Fee</option>
+                <option value="Transport Fee">Transport Fee</option>
+              </select>
+              <button type="button" id="reset-filters-btn" class="btn-secondary">Reset</button>
+            </div>
+          </div>
+
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Student</th>
+                  <th>Student ID</th>
+                  <th>Fee Type</th>
+                  <th>Month</th>
+                  <th>Total</th>
+                  <th>Paid</th>
+                  <th>Due</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="fees-table-body">
+                <tr>
+                  <td colspan="10" class="empty-cell">Loading payment history...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
 
   <script src="fees.js"></script>
 </body>
