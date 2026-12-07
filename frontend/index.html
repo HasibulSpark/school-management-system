@@ -8,7 +8,7 @@
 </head>
 <body class="dashboard-page">
   <div class="app-shell">
-    <aside class="sidebar">
+    <aside class="sidebar" id="sidebar">
       <a class="brand" href="/">
         <span class="brand-mark">B</span>
         <span>
@@ -19,17 +19,33 @@
 
       <nav class="sidebar-nav" aria-label="Main navigation">
         <a class="nav-item active" href="/">
-          <span>⌂</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V20h14V9.5"></path></svg>
           Dashboard
         </a>
         <a class="nav-item" href="students.html">
-          <span>♙</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
           Students
         </a>
-        <a class="nav-item" href="teachers.html"><span>♧</span>Teachers</a>
-        <a class="nav-item" href="attendance.html"><span>✓</span>Attendance</a>
-        <a class="nav-item" href="exams.html"><span>▣</span>Examinations</a>
-        <a class="nav-item" href="fees.html"><span>৳</span>Fees</a>
+        <a class="nav-item" href="teachers.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><circle cx="9" cy="10" r="2"></circle><path d="M14 9h4"></path><path d="M14 13h4"></path></svg>
+          Teachers
+        </a>
+        <a class="nav-item" href="attendance.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+          Attendance
+        </a>
+        <a class="nav-item" href="exams.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>
+          Examinations
+        </a>
+        <a class="nav-item" href="results.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M9 15l2 2 4-4"></path></svg>
+          Results
+        </a>
+        <a class="nav-item" href="fees.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M2 10h20"></path></svg>
+          Fees
+        </a>
       </nav>
 
       <div class="sidebar-footer">
@@ -38,26 +54,49 @@
       </div>
     </aside>
 
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
     <div class="page-content">
       <header class="topbar">
-        <div>
-          <p class="eyebrow">School Administration</p>
-          <h1>Admin Dashboard</h1>
-          <p class="header-subtitle">Welcome back. Here is today’s school overview.</p>
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">☰</button>
+          <div>
+            <p class="eyebrow">School Administration</p>
+            <h1>Admin Dashboard</h1>
+            <p class="header-subtitle">Welcome back. Here is today’s school overview.</p>
+          </div>
         </div>
 
-        <a class="student-button" href="students.html">+ Register Student</a>
+        <div class="topbar-actions">
+          <a class="btn-secondary" href="results.html">Enter Results</a>
+          <a class="student-button" href="students.html">+ Register Student</a>
+        </div>
       </header>
 
       <main class="dashboard-main">
+        <div id="dashboard-error" class="error-banner" role="alert" hidden>
+          <span id="dashboard-error-text">Could not load dashboard data. Make sure the Go API is running.</span>
+          <button type="button" class="retry-btn" id="retry-dashboard">Retry</button>
+        </div>
+
         <section class="welcome-card">
           <div>
-            <p class="welcome-label">GOOD MORNING, ADMIN</p>
+            <p class="welcome-label" id="welcome-greeting">WELCOME, ADMIN</p>
             <h2>Manage your school from one place.</h2>
-            <p>Track students, attendance, fees, and recent activities with ease.</p>
+            <p>Track students, attendance, exams, results, and fees with ease.</p>
+            <p class="welcome-date" id="today-date"></p>
           </div>
           <div class="welcome-icon" aria-hidden="true">🎓</div>
         </section>
+
+        <div class="quick-actions" aria-label="Quick actions">
+          <a class="quick-action-chip" href="students.html">+ Register Student</a>
+          <a class="quick-action-chip" href="teachers.html">+ Add Teacher</a>
+          <a class="quick-action-chip" href="attendance.html">✓ Mark Attendance</a>
+          <a class="quick-action-chip" href="exams.html">▣ Schedule Exam</a>
+          <a class="quick-action-chip" href="results.html">★ Enter Marks</a>
+          <a class="quick-action-chip" href="fees.html">৳ Collect Fees</a>
+        </div>
 
         <section aria-labelledby="overview-title">
           <div class="section-heading">
@@ -68,55 +107,51 @@
           </div>
 
           <div id="summary-cards" class="summary-grid">
-            <article class="stat-card students-card">
+            <a class="stat-card students-card" href="students.html">
               <span class="stat-icon">
-  <svg viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-    <circle cx="9" cy="7" r="4"></circle>
-    <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-  </svg>
-</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </span>
               <div>
                 <h3>Total Students</h3>
                 <p id="total-students">Loading...</p>
               </div>
-            </article>
+            </a>
 
-            <article class="stat-card teachers-card">
+            <a class="stat-card teachers-card" href="teachers.html">
               <span class="stat-icon">
-  <svg viewBox="0 0 24 24" aria-hidden="true">
-    <rect x="3" y="4" width="18" height="16" rx="3"></rect>
-    <circle cx="9" cy="10" r="2"></circle>
-    <path d="M6.5 16c.7-1.7 1.6-2.5 2.5-2.5s1.8.8 2.5 2.5"></path>
-    <path d="M14 9h4"></path>
-    <path d="M14 13h4"></path>
-  </svg>
-</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="16" rx="3"></rect>
+                  <circle cx="9" cy="10" r="2"></circle>
+                  <path d="M6.5 16c.7-1.7 1.6-2.5 2.5-2.5s1.8.8 2.5 2.5"></path>
+                  <path d="M14 9h4"></path>
+                  <path d="M14 13h4"></path>
+                </svg>
+              </span>
               <div>
                 <h3>Total Teachers</h3>
                 <p id="total-teachers">Loading...</p>
               </div>
-            </article>
+            </a>
 
-      
-
-            <article class="stat-card classes-card">
+            <a class="stat-card classes-card" href="exams.html">
               <span class="stat-icon">
-  <svg viewBox="0 0 24 24" aria-hidden="true">
-    <rect x="3" y="3" width="18" height="12" rx="1"></rect>
-    <path d="M8 21h8"></path>
-    <path d="M12 15v6"></path>
-    <path d="M7 8h10"></path>
-  </svg>
-</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="12" rx="1"></rect>
+                  <path d="M8 21h8"></path>
+                  <path d="M12 15v6"></path>
+                  <path d="M7 8h10"></path>
+                </svg>
+              </span>
               <div>
                 <h3>Classes</h3>
                 <p id="total-classes">Loading...</p>
               </div>
-            </article>
-
-           
+            </a>
           </div>
         </section>
 
@@ -127,18 +162,19 @@
                 <p class="section-kicker">TODAY</p>
                 <h2 id="attendance-title">Attendance</h2>
               </div>
-              <span class="panel-icon">✓</span>
+              <a class="panel-link" href="attendance.html">View details →</a>
             </div>
 
             <div class="attendance-chart">
-              <div class="attendance-number">
-                <strong id="attendance-present">Loading...</strong>
-                <span>Present</span>
+              <div class="attendance-number" id="attendance-ring" style="--present-pct: 0">
+                <strong id="attendance-present">0</strong>
+                <span id="attendance-rate">Present</span>
               </div>
 
               <div class="attendance-summary">
-                <p><span class="status-dot absent-dot"></span>Absent <strong id="attendance-absent">Loading...</strong></p>
-                <p><span class="status-dot late-dot"></span>Late <strong id="attendance-late">Loading...</strong></p>
+                <p><span class="status-dot present-dot"></span>Attendance Rate <strong id="attendance-percent">0%</strong></p>
+                <p><span class="status-dot absent-dot"></span>Absent <strong id="attendance-absent">0</strong></p>
+                <p><span class="status-dot late-dot"></span>Late <strong id="attendance-late">0</strong></p>
               </div>
             </div>
           </section>
@@ -149,7 +185,7 @@
                 <p class="section-kicker">FINANCE</p>
                 <h2 id="fees-title">Unpaid Fees</h2>
               </div>
-              <span class="panel-icon">৳</span>
+              <a class="panel-link" href="fees.html">Manage fees →</a>
             </div>
 
             <div class="fee-amount">
@@ -157,7 +193,7 @@
               <small>Total outstanding amount</small>
             </div>
 
-            <p class="due-students"><strong id="unpaid-students">Loading...</strong> students have outstanding fees.</p>
+            <p class="due-students"><strong id="unpaid-students">0</strong> students have outstanding fees.</p>
           </section>
         </div>
 
@@ -170,7 +206,7 @@
           </div>
 
           <ul id="recent-activities" class="activities-list">
-            <li>Loading activities...</li>
+            <li class="empty-activity">Loading activities...</li>
           </ul>
         </section>
       </main>

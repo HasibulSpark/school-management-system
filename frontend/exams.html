@@ -5,88 +5,283 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Exam Management | BGPSC</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .form-actions button {
+      margin-top: 0;
+    }
+
+    .quick-action-chip {
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .quick-action-chip.active {
+      border-color: #0f5132;
+      color: #ffffff;
+      background: #0f5132;
+    }
+
+    .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 6px;
+    }
+
+    .btn-marks {
+      color: #0f5132;
+      background: #dcfce7;
+    }
+
+    .btn-marks:hover {
+      background: #bbf7d0;
+    }
+
+    .btn-edit {
+      color: #1e40af;
+      background: #dbeafe;
+    }
+
+    .btn-edit:hover {
+      background: #bfdbfe;
+    }
+
+    .btn-delete {
+      color: #b91c1c;
+      background: #fee2e2;
+    }
+
+    .btn-delete:hover {
+      background: #fecaca;
+    }
+  </style>
 </head>
 <body>
-  <header>
-    <p>Border Guard Public School and College</p>
-    <h1>Exam Management</h1>
-    <p>Sylhet, Bangladesh</p>
-    <p><a href="/" class="dashboard-link">Back to Dashboard</a></p>
-  </header>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="/">
+        <span class="brand-mark">B</span>
+        <span>
+          <strong>BGPSC</strong>
+          <small>School Management</small>
+        </span>
+      </a>
 
-  <main class="student-page exam-page">
-    <section>
-      <h2>Create Exam Schedule</h2>
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <a class="nav-item" href="/">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"></path><path d="M5 9.5V20h14V9.5"></path></svg>
+          Dashboard
+        </a>
+        <a class="nav-item" href="students.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          Students
+        </a>
+        <a class="nav-item" href="teachers.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><circle cx="9" cy="10" r="2"></circle><path d="M14 9h4"></path><path d="M14 13h4"></path></svg>
+          Teachers
+        </a>
+        <a class="nav-item" href="attendance.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+          Attendance
+        </a>
+        <a class="nav-item active" href="exams.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>
+          Examinations
+        </a>
+        <a class="nav-item" href="results.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6M9 15l2 2 4-4"></path></svg>
+          Results
+        </a>
+        <a class="nav-item" href="fees.html">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M2 10h20"></path></svg>
+          Fees
+        </a>
+      </nav>
 
-      <form id="exam-form">
-        <div class="form-grid">
-          <label>
-            Exam Name
-            <input type="text" id="exam-name" placeholder="Example: Half Yearly Examination" required>
-          </label>
+      <div class="sidebar-footer">
+        <p>Border Guard Public School and College</p>
+        <small>Sylhet, Bangladesh</small>
+      </div>
+    </aside>
 
-          <label>
-            Class
-            <input type="text" id="class" placeholder="Example: 8" required>
-          </label>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
 
-          <label>
-            Section
-            <input type="text" id="section" placeholder="Example: A">
-          </label>
-
-          <label>
-            Subject
-            <input type="text" id="subject" placeholder="Example: Mathematics" required>
-          </label>
-
-          <label>
-            Exam Date
-            <input type="date" id="exam-date" required>
-          </label>
-
-          <label>
-            Start Time
-            <input type="time" id="start-time">
-          </label>
-
-          <label>
-            Full Marks
-            <input type="number" id="full-marks" min="1" required>
-          </label>
+    <div class="page-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">☰</button>
+          <div>
+            <p class="eyebrow">Examination Portal</p>
+            <h1>Exam Management</h1>
+            <p class="header-subtitle">Create conflict-free exam routines and jump directly to marks entry.</p>
+          </div>
         </div>
 
-        <button type="submit">Add Exam Schedule</button>
-        <p id="form-message" role="status"></p>
-      </form>
-    </section>
+        <div class="topbar-actions">
+          <button type="button" class="btn-secondary" id="print-exams-btn">Print Routine</button>
+          <a class="btn-secondary" href="results.html">Marks &amp; Grade Entry</a>
+          <button type="button" class="btn-primary" id="toggle-form-btn">Hide Form</button>
+        </div>
+      </header>
 
-    <section>
-      <h2>Exam Schedule</h2>
+      <main class="module-main">
+        <section class="summary-grid" aria-label="Examination overview">
+          <article class="stat-card teachers-card">
+            <span class="stat-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                <path d="M16 2v4M8 2v4M3 10h18"></path>
+              </svg>
+            </span>
+            <div>
+              <h3>Scheduled Exams</h3>
+              <p id="summary-total-exams">0</p>
+            </div>
+          </article>
 
-      <div class="table-container">
-        <table>
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Exam Name</th>
-              <th>Class</th>
-              <th>Section</th>
-              <th>Subject</th>
-              <th>Date</th>
-              <th>Time</th>
-              <th>Full Marks</th>
-            </tr>
-          </thead>
-          <tbody id="exams-table-body">
-            <tr>
-              <td colspan="8">Loading exam schedule...</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-  </main>
+          <article class="stat-card students-card">
+            <span class="stat-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </span>
+            <div>
+              <h3>Upcoming Exams</h3>
+              <p id="summary-upcoming-exams">0</p>
+            </div>
+          </article>
+
+          <article class="stat-card classes-card">
+            <span class="stat-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="12" rx="1"></rect>
+                <path d="M8 21h8"></path>
+                <path d="M12 15v6"></path>
+                <path d="M7 8h10"></path>
+              </svg>
+            </span>
+            <div>
+              <h3>Classes Covered</h3>
+              <p id="summary-total-classes">0</p>
+            </div>
+          </article>
+        </section>
+
+        <div class="quick-actions" role="group" aria-label="Quick status filter">
+          <button type="button" class="quick-action-chip active" data-status-filter="all">All Schedules</button>
+          <button type="button" class="quick-action-chip" data-status-filter="upcoming">Upcoming</button>
+          <button type="button" class="quick-action-chip" data-status-filter="today">Today</button>
+          <button type="button" class="quick-action-chip" data-status-filter="completed">Completed</button>
+        </div>
+
+        <section class="module-card form-section" id="form-card">
+          <div class="card-header-row">
+            <h2 id="form-heading">Create Exam Schedule</h2>
+          </div>
+
+          <form id="exam-form">
+            <div class="form-grid">
+              <label>
+                Exam Name *
+                <input type="text" id="exam-name" placeholder="Example: Half Yearly Examination" required>
+              </label>
+
+              <label>
+                Class *
+                <input type="text" id="class" placeholder="Example: 8" required>
+              </label>
+
+              <label>
+                Section
+                <input type="text" id="section" placeholder="Example: A">
+              </label>
+
+              <label>
+                Subject *
+                <input type="text" id="subject" placeholder="Example: Mathematics" required>
+              </label>
+
+              <label>
+                Exam Date *
+                <input type="date" id="exam-date" required>
+              </label>
+
+              <label>
+                Start Time
+                <input type="time" id="start-time">
+              </label>
+
+              <label>
+                Full Marks *
+                <input type="number" id="full-marks" min="1" max="1000" value="100" required>
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="submit-btn">Add Exam Schedule</button>
+              <button type="button" id="cancel-edit-btn" class="btn-secondary" hidden>Cancel Edit</button>
+            </div>
+            <p id="form-message" role="status"></p>
+          </form>
+        </section>
+
+        <section class="module-card">
+          <div class="card-header-row">
+            <div class="title-with-badge">
+              <h2>Exam Routine</h2>
+              <span class="count-badge" id="exams-count-badge">0 exams</span>
+            </div>
+
+            <div class="table-toolbar">
+              <input type="search" class="search-input" id="search-input" placeholder="Search exam, subject, date...">
+              <select class="filter-select" id="class-filter" aria-label="Filter by class">
+                <option value="">All Classes</option>
+              </select>
+              <button type="button" id="reset-filters-btn" class="btn-secondary">Reset</button>
+            </div>
+          </div>
+
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Exam Name</th>
+                  <th>Class</th>
+                  <th>Section</th>
+                  <th>Subject</th>
+                  <th>Date</th>
+                  <th>Time</th>
+                  <th>Full Marks</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="exams-table-body">
+                <tr>
+                  <td colspan="10" class="empty-cell">Loading exam schedule...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
 
   <script src="exams.js"></script>
 </body>
